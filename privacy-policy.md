@@ -1,5 +1,5 @@
 ---
-title: Litbuy Spreadsheet Budget Privacy Policy
+title: Privacy Policy | Litbuy Spreadsheet Budget
 description: Privacy Policy for Litbuy Spreadsheet Budget, an independent navigation and referral directory.
 ---
 

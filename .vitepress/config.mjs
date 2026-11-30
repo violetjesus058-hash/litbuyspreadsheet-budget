@@ -6,9 +6,11 @@ const siteDescription = 'Explore Litbuy Spreadsheet budget finds by category, pr
 
 export default defineConfig({
   title: siteTitle,
+  titleTemplate: false,
   description: siteDescription,
   lang: 'en-US',
   cleanUrls: 'with-subfolders',
+  srcExclude: ['README.md'],
 
   head: [
     ['script', { async: '', src: 'https://www.googletagmanager.com/gtm.js?id=GTM-TRMBFMSD' }],
@@ -21,13 +23,9 @@ export default defineConfig({
     ['link', { rel: 'apple-touch-icon', href: '/favicon.png' }],
     ['meta', { name: 'google-site-verification', content: 'EnHLB-w90YQehCBgwxYRUVhmDEotaHdd9hx4cwuVWeM' }],
     ['meta', { property: 'og:type', content: 'website' }],
-    ['meta', { property: 'og:title', content: siteTitle }],
-    ['meta', { property: 'og:description', content: siteDescription }],
-    ['meta', { property: 'og:url', content: hostname }],
     ['meta', { property: 'og:image', content: `${hostname}/favicon.png` }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
-    ['meta', { name: 'twitter:title', content: siteTitle }],
-    ['meta', { name: 'twitter:description', content: siteDescription }],
+    ['meta', { name: 'twitter:image', content: `${hostname}/favicon.png` }],
     ['script', {}, `
       (function() {
         function sendTracking(eventName) {
@@ -54,8 +52,22 @@ export default defineConfig({
     `],
   ],
 
+  transformHead({ pageData }) {
+    const path = pageData.relativePath === 'index.md' ? '/' : `/${pageData.relativePath.replace(/\.md$/, '').replace(/\/index$/, '')}/`
+    const url = `${hostname}${path}`
+    const title = pageData.frontmatter?.title || siteTitle
+    const description = pageData.frontmatter?.description || siteDescription
+    return [
+      ['link', { rel: 'canonical', href: url }],
+      ['meta', { property: 'og:title', content: title }],
+      ['meta', { property: 'og:description', content: description }],
+      ['meta', { property: 'og:url', content: url }],
+      ['meta', { name: 'twitter:title', content: title }],
+      ['meta', { name: 'twitter:description', content: description }],
+    ]
+  },
   themeConfig: {
-    logo: '/favicon.png',
+    logo: { src: '/favicon.png', alt: 'Litbuy Spreadsheet Budget logo' },
     siteTitle,
     nav: [
       { text: 'Home', link: '/' },
@@ -73,5 +85,8 @@ export default defineConfig({
 
   sitemap: {
     hostname,
+    transformItems(items) {
+      return items.map((item) => ({ ...item, url: item.url.endsWith('/') ? item.url : `${item.url}/` }))
+    },
   },
 })
