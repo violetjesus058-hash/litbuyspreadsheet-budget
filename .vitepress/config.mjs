@@ -21,7 +21,7 @@ export default defineConfig({
     `],
     ['link', { rel: 'icon', type: 'image/png', href: '/favicon.png' }],
     ['link', { rel: 'apple-touch-icon', href: '/favicon.png' }],
-    ['meta', { name: 'google-site-verification', content: 'EnHLB-w90YQehCBgwxYRUVhmDEotaHdd9hx4cwuVWeM' }],
+    ['meta', { name: 'google-site-verification', content: 'rUOTNDfHPuYpmUWjwiWBLWRgN4dmoICEcBUWdi5AbM8' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:image', content: `${hostname}/favicon.png` }],
     ['meta', { name: 'twitter:card', content: 'summary' }],
